@@ -3,7 +3,8 @@
 import { motion } from "framer-motion";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
-import { ShieldCheck, HeartPulse, GraduationCap, Globe2, User, Check } from "lucide-react";
+import Image from "next/image";
+import { ShieldCheck, HeartPulse, GraduationCap, Globe2, Check } from "lucide-react";
 
 const pilares = [
   {
@@ -240,10 +241,10 @@ export function Projeto() {
 
               <div className="grid grid-cols-2 gap-5">
                 {[
-                  { name: "Nome Sobrenome", role: "Presidente" },
-                  { name: "Nome Sobrenome", role: "Vice-presidente" },
-                  { name: "Nome Sobrenome", role: "Conselheiro Fiscal" },
-                  { name: "Nome Sobrenome", role: "Conselheiro Fiscal" },
+                  { name: "Dr. Gerd Pfeffer", role: "Presidente", photo: "/images/presidente.jpeg" },
+                  { name: "Dr. Dirceu Silva Filho", role: "Vice-presidente", photo: "/images/vicepresidente.png" },
+                  { name: "Margareth Barbosa Arantes de Souza", role: "Conselheira Fiscal", photo: "/images/conselhofiscal01-recorte.png" },
+                  { name: "Dra. Margareth Jara da Mata", role: "Conselheira Fiscal", photo: "/images/conselhofiscal02.png" },
                 ].map((p, i) => (
                   <motion.div
                     key={i}
@@ -254,8 +255,14 @@ export function Projeto() {
                     className="flex flex-col items-center text-center group"
                   >
                     <div className="relative w-20 h-20 mb-3">
-                      <div className="w-full h-full rounded-full bg-white border-2 border-primary-200 flex items-center justify-center shadow-card group-hover:border-primary-400 transition-colors">
-                        <User className="w-9 h-9 text-primary-300" />
+                      <div className="relative w-full h-full rounded-full overflow-hidden bg-white border-2 border-primary-200 shadow-card group-hover:border-primary-400 transition-colors">
+                        <Image
+                          src={p.photo}
+                          alt={`Foto de ${p.name}, ${p.role}`}
+                          fill
+                          sizes="80px"
+                          className="object-cover object-top"
+                        />
                       </div>
                       <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-green-500 border-2 border-white" />
                     </div>

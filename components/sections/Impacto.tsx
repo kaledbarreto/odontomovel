@@ -13,6 +13,7 @@ import { Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
+import { NaImprensa } from "./NaImprensa";
 
 const Map = dynamic(() => import("./MapComponent"), {
   ssr: false,
@@ -129,6 +130,9 @@ export function Impacto() {
             <StatCard key={idx} index={idx} value={stat.value} suffix={stat.suffix} label={stat.label} />
           ))}
         </div>
+
+        {/* ── Matéria jornalística (vídeo) ── */}
+        <NaImprensa />
 
         {/* ── Photo gallery strip ── */}
         <motion.div

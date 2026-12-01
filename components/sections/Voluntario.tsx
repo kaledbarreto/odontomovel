@@ -80,49 +80,54 @@ export function Voluntario() {
         }}
       />
       <Container className="relative z-10 py-14 md:py-20">
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-16 items-start">
-
-          {/* Left: copy */}
+        {/* Top: intro + photo collage */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center mb-14">
           <div>
-            {/* Photo collage — top of left column */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-              className="grid grid-cols-3 gap-3 mb-10"
-            >
-              <PhotoSlot
-                src="/images/voluntary01.JPG"
-                alt="Missão em campo"
-                className="col-span-2 h-44"
-              />
-              <div className="flex flex-col gap-3">
-                <PhotoSlot src="/images/voluntary02.JPG" alt="Equipe voluntária" className="flex-1" />
-                <PhotoSlot src="/images/voluntary03.JPG" alt="Dentista em ação" className="flex-1" />
-              </div>
-            </motion.div>
-
             <span className="inline-block mb-5 px-4 py-1.5 rounded-full border border-white/20 bg-white/10 text-white text-sm font-semibold tracking-wide uppercase">
               Seja Voluntário
             </span>
             <h2 className="text-h1 font-heading font-black text-white leading-tight mb-6">
               Profissionais que dedicam tempo e técnica às missões do ITBSS.
             </h2>
-            <p className="text-primary-100 mb-10 text-lg leading-relaxed">
+            <p className="text-primary-100 text-lg leading-relaxed">
               O ITBSS funciona com profissionais comprometidos com a saúde e com o social. Buscamos dentistas e colaboradores que queiram participar de missões organizadas, com protocolos claros e efeito real em comunidades vulneráveis.
             </p>
+          </div>
 
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="grid grid-cols-3 gap-3 h-56 md:h-72"
+          >
+            <PhotoSlot
+              src="/images/voluntary01.JPG"
+              alt="Missão em campo"
+              className="col-span-2 h-full"
+            />
+            <div className="flex flex-col gap-3">
+              <PhotoSlot src="/images/voluntary02.JPG" alt="Equipe voluntária" className="flex-1" />
+              <PhotoSlot src="/images/voluntary03.JPG" alt="Dentista em ação" className="flex-1" />
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Bottom: profiles + steps | form */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+
+          {/* Left: who + how */}
+          <div>
             <h3 className="text-white text-xl font-heading font-bold mb-5">Quem pode ser voluntário</h3>
-            <div className="space-y-4 mb-10">
+            <div className="space-y-3 mb-10">
               {perfis.map((p, i) => (
                 <div
                   key={i}
                   className="flex gap-4 p-4 rounded-2xl bg-white/10 border border-white/20 items-center"
                 >
-                  <div className="bg-white/10 p-3 rounded-full text-green-400">{p.icon}</div>
+                  <div className="bg-white/10 p-3 rounded-full text-green-400 shrink-0">{p.icon}</div>
                   <div>
-                    <h4 className="font-bold text-lg text-white">{p.title}</h4>
+                    <h4 className="font-bold text-white">{p.title}</h4>
                     <p className="text-sm text-primary-100">{p.desc}</p>
                   </div>
                 </div>
@@ -132,7 +137,7 @@ export function Voluntario() {
             <h3 className="text-white text-xl font-heading font-bold mb-5">Como funciona</h3>
             <ol className="flex flex-col gap-3">
               {[
-                { step: "Cadastro", desc: "Preencha o formulário ao lado com seus dados e disponibilidade.", icon: <Send className="w-5 h-5" /> },
+                { step: "Cadastro", desc: "Preencha o formulário com seus dados e disponibilidade.", icon: <Send className="w-5 h-5" /> },
                 { step: "Triagem e alinhamento", desc: "A equipe avalia o perfil e entra em contato para combinar a missão.", icon: <ClipboardCheck className="w-5 h-5" /> },
                 { step: "Orientações e atuação", desc: "Você recebe as instruções e entra na agenda de ações do projeto.", icon: <CalendarCheck className="w-5 h-5" /> },
               ].map((item, i) => (
@@ -153,7 +158,7 @@ export function Voluntario() {
           </div>
 
           {/* Right: form */}
-          <div className="bg-white text-grafite p-8 md:p-10 rounded-2xl shadow-elevated">
+          <div className="bg-white text-grafite p-8 md:p-10 rounded-2xl shadow-elevated lg:sticky lg:top-28">
             <h3 className="text-2xl font-heading font-bold text-primary-700 mb-8 text-center">
               Quero me voluntariar
             </h3>

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { Modal } from "@/components/ui/Modal";
-import { Mail, Phone, ExternalLink, ChevronDown, HandCoins } from "lucide-react";
+import { Mail, Phone, ExternalLink, ChevronDown, HandCoins, Download } from "lucide-react";
 
 const navLinks = [
   { label: "Início", href: "#inicio" },
@@ -59,8 +59,24 @@ function FaqAccordion({ Q, A }: { Q: string; A: string }) {
   );
 }
 
+// Arquivos em public/kit-midia/ — para adicionar um novo, coloque o arquivo na pasta e inclua um item aqui.
+const mediaKitFiles = [
+  {
+    href: "/kit-midia/itbss-logo-vetorial.pdf",
+    downloadName: "ITBSS-logo-vetorial.pdf",
+    title: "Logo ITBSS (PDF vetorial)",
+    description: "Logo oficial do ITBSS em alta qualidade",
+  },
+  {
+    href: "/kit-midia/azb-plus-logo-vetorial.pdf",
+    downloadName: "AZB-Plus-logo-vetorial.pdf",
+    title: "Logo AZB-Plus (PDF vetorial)",
+    description: "Logo oficial da AZB-Plus (Alemanha) em alta qualidade",
+  },
+];
+
 export function Footer() {
-  const [modalContent, setModalContent] = useState<"noticias" | "faq" | "lgpd" | null>(null);
+  const [modalContent, setModalContent] = useState<"noticias" | "faq" | "lgpd" | "imprensa" | null>(null);
   const closeModal = () => setModalContent(null);
 
   return (
@@ -160,6 +176,14 @@ export function Footer() {
                       Notícias e Atualizações
                     </button>
                   </li>
+                  <li>
+                    <button
+                      onClick={() => setModalContent("imprensa")}
+                      className="text-sm text-primary-300 hover:text-white transition-colors text-left"
+                    >
+                      Imprensa / Kit mídia
+                    </button>
+                  </li>
                 </ul>
               </div>
 
@@ -171,12 +195,12 @@ export function Footer() {
                 <ul className="flex flex-col gap-4 mb-8">
                   <li>
                     <a
-                      href="mailto:institutotbss@gmail.com"
+                      href="mailto:itbssbrasil@gmail.com"
                       className="flex items-start gap-3 group"
                     >
                       <Mail size={16} className="shrink-0 mt-0.5 text-primary-400 group-hover:text-green-400 transition-colors" />
                       <span className="text-sm text-primary-300 group-hover:text-white transition-colors">
-                        institutotbss@gmail.com
+                        itbssbrasil@gmail.com
                       </span>
                     </a>
                   </li>
@@ -232,6 +256,13 @@ export function Footer() {
                 >
                   FAQ
                 </button>
+                <span className="text-primary-700">|</span>
+                <button
+                  onClick={() => setModalContent("imprensa")}
+                  className="hover:text-primary-300 transition-colors"
+                >
+                  Imprensa
+                </button>
               </div>
             </div>
           </Container>
@@ -271,7 +302,38 @@ export function Footer() {
           <p>Coletamos nome, e-mail e telefone através de formulários apenas para fins de contato, processo seletivo de voluntariado ou parcerias institucionais.</p>
           <p>Seus dados não são vendidos ou compartilhados com terceiros para fins comerciais.</p>
           <p>Ao enviar qualquer formulário neste site, você concorda com o uso dos seus dados para retorno de contato conforme descrito nesta política.</p>
-          <p>Para solicitar exclusão, correção ou acesso aos seus dados, entre em contato pelo e-mail <span className="text-primary-600 font-medium">institutotbss@gmail.com</span>.</p>
+          <p>Para solicitar exclusão, correção ou acesso aos seus dados, entre em contato pelo e-mail <span className="text-primary-600 font-medium">itbssbrasil@gmail.com</span>.</p>
+        </div>
+      </Modal>
+
+      {/* Imprensa Modal */}
+      <Modal isOpen={modalContent === "imprensa"} closeModal={closeModal} title="Imprensa / Kit Mídia">
+        <div className="space-y-4">
+          <p className="text-sm text-grayui">
+            Jornalistas, parceiros e veículos de comunicação podem baixar abaixo as logos oficiais do projeto em formato vetorial.
+          </p>
+          {mediaKitFiles.map((file) => (
+            <a
+              key={file.href}
+              href={file.href}
+              download={file.downloadName}
+              className="flex items-center gap-3 p-4 border border-bordercolor rounded-xl hover:bg-graylight transition-colors group"
+            >
+              <div className="w-10 h-10 bg-primary-50 rounded-lg flex items-center justify-center shrink-0">
+                <Download size={18} className="text-primary-600" />
+              </div>
+              <div>
+                <h4 className="font-semibold text-grafite group-hover:text-primary-600 transition-colors">{file.title}</h4>
+                <p className="text-xs text-grayui">{file.description}</p>
+              </div>
+            </a>
+          ))}
+          <p className="text-xs text-grayui pt-1">
+            Para solicitações específicas, entre em contato em{" "}
+            <a href="mailto:itbssbrasil@gmail.com" className="text-primary-600 hover:underline">
+              itbssbrasil@gmail.com
+            </a>
+          </p>
         </div>
       </Modal>
     </>

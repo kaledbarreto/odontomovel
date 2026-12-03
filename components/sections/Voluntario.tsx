@@ -10,6 +10,8 @@ import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
+import { Honeypot } from "@/components/ui/Honeypot";
+import { sendForm, optionLabel, isSpam, MENSAGEM_ERRO } from "@/lib/formsubmit";
 import { Stethoscope, HeartHandshake, Users, CheckCircle, ClipboardCheck, CalendarCheck, Send } from "lucide-react";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 
@@ -25,6 +27,26 @@ const formSchema = z.object({
 
 type FormData = z.infer<typeof formSchema>;
 
+const PROFISSAO_OPTIONS = [
+  { label: "Cirurgião-dentista", value: "dentista" },
+  { label: "ASB", value: "asb" },
+  { label: "TSB", value: "tsb" },
+  { label: "Estudante", value: "estudante" },
+  { label: "Outro", value: "outro" },
+];
+
+const DISPONIBILIDADE_OPTIONS = [
+  { label: "Curta", value: "curta" },
+  { label: "Média", value: "media" },
+  { label: "Longa (a combinar)", value: "longa" },
+];
+
+const OUTROS_MUNICIPIOS_OPTIONS = [
+  { label: "Sim", value: "sim" },
+  { label: "Não", value: "nao" },
+  { label: "Depende", value: "depende" },
+];
+
 export function Voluntario() {
   const [submitted, setSubmitted] = useState(false);
   const {
@@ -35,10 +57,37 @@ export function Voluntario() {
     watch,
   } = useForm<FormData>({ resolver: zodResolver(formSchema) });
 
-  const onSubmit = async (_data: FormData) => {
-    await new Promise((r) => setTimeout(r, 1000));
-    setSubmitted(true);
-    reset();
+  const [sendError, setSendError] = useState(false);
+
+  const onSubmit = async (data: FormData, event?: React.BaseSyntheticEvent) => {
+    setSendError(false);
+    if (isSpam(event)) {
+      setSubmitted(true);
+      return;
+    }
+    try {
+      const profissao = optionLabel(PROFISSAO_OPTIONS, data.profissao);
+      await sendForm({
+        assunto: `[Site ITBSS] Voluntário: ${profissao} (${data.nome})`,
+        email: data.email,
+        campos: {
+          "Formulário": "Seja voluntário",
+          "Nome completo": data.nome,
+          "Telefone/WhatsApp": data.telefone,
+          "Profissão": profissao,
+          "Registro profissional (CRO)": data.profissao === "dentista" ? data.cro : undefined,
+          "Disponibilidade": optionLabel(DISPONIBILIDADE_OPTIONS, data.disponibilidade),
+          "Aceita atuar em outros municípios": optionLabel(OUTROS_MUNICIPIOS_OPTIONS, data.outros_municipios),
+        },
+        respostaAutomatica:
+          "Cadastro realizado! Obrigado por se disponibilizar como voluntário(a) do ITBSS. A equipe entrará em contato quando houver ações compatíveis.",
+      });
+      setSubmitted(true);
+      reset();
+    } catch (err) {
+      console.error(err);
+      setSendError(true);
+    }
   };
 
   const isDentist = watch("profissao") === "dentista";
@@ -172,7 +221,8 @@ export function Voluntario() {
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+              <form onSubmit={handleSubmit(onSubmit)} className="relative space-y-5">
+                <Honeypot />
                 <Input
                   label="Nome completo"
                   placeholder="Digite seu nome"
@@ -199,13 +249,7 @@ export function Voluntario() {
                   label="Profissão"
                   {...register("profissao")}
                   error={errors.profissao?.message}
-                  options={[
-                    { label: "Cirurgião-dentista", value: "dentista" },
-                    { label: "ASB", value: "asb" },
-                    { label: "TSB", value: "tsb" },
-                    { label: "Estudante", value: "estudante" },
-                    { label: "Outro", value: "outro" },
-                  ]}
+                  options={PROFISSAO_OPTIONS}
                 />
                 {isDentist && (
                   <Input
@@ -218,21 +262,13 @@ export function Voluntario() {
                   label="Disponibilidade"
                   {...register("disponibilidade")}
                   error={errors.disponibilidade?.message}
-                  options={[
-                    { label: "Curta", value: "curta" },
-                    { label: "Média", value: "media" },
-                    { label: "Longa (a combinar)", value: "longa" },
-                  ]}
+                  options={DISPONIBILIDADE_OPTIONS}
                 />
                 <Select
                   label="Aceita atuar em outros municípios?"
                   {...register("outros_municipios")}
                   error={errors.outros_municipios?.message}
-                  options={[
-                    { label: "Sim", value: "sim" },
-                    { label: "Não", value: "nao" },
-                    { label: "Depende", value: "depende" },
-                  ]}
+                  options={OUTROS_MUNICIPIOS_OPTIONS}
                 />
                 <p className="text-xs text-grayui">
                   Ao enviar, você concorda com o uso dos seus dados para retorno de contato. Não compartilhamos suas informações com terceiros.
@@ -240,6 +276,9 @@ export function Voluntario() {
                 <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
                   {isSubmitting ? "Enviando..." : "Cadastrar para voluntariado"}
                 </Button>
+                {sendError && (
+                  <p role="alert" className="text-sm text-danger text-center font-medium">{MENSAGEM_ERRO}</p>
+                )}
               </form>
             )}
           </div>

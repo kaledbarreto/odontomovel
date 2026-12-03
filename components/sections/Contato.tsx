@@ -11,6 +11,8 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Select } from "@/components/ui/Select";
+import { Honeypot } from "@/components/ui/Honeypot";
+import { sendForm, optionLabel, isSpam, MENSAGEM_ERRO } from "@/lib/formsubmit";
 import { Mail, CheckCircle, MessageCircle, Clock, Building2, HeartHandshake, MapPin, GraduationCap } from "lucide-react";
 
 const formSchema = z.object({
@@ -24,6 +26,15 @@ const formSchema = z.object({
 
 type FormData = z.infer<typeof formSchema>;
 
+const ASSUNTO_OPTIONS = [
+  { label: "Apoiar", value: "apoiar" },
+  { label: "Voluntário", value: "voluntario" },
+  { label: "Parceria educacional", value: "educacional" },
+  { label: "Levar para minha cidade", value: "cidade" },
+  { label: "Imprensa", value: "imprensa" },
+  { label: "Outros", value: "outros" },
+];
+
 export function Contato() {
   const [submitted, setSubmitted] = useState(false);
   const {
@@ -33,10 +44,36 @@ export function Contato() {
     reset,
   } = useForm<FormData>({ resolver: zodResolver(formSchema) });
 
-  const onSubmit = async (_data: FormData) => {
-    await new Promise((r) => setTimeout(r, 1000));
-    setSubmitted(true);
-    reset();
+  const [sendError, setSendError] = useState(false);
+
+  const onSubmit = async (data: FormData, event?: React.BaseSyntheticEvent) => {
+    setSendError(false);
+    if (isSpam(event)) {
+      setSubmitted(true);
+      return;
+    }
+    try {
+      const assunto = optionLabel(ASSUNTO_OPTIONS, data.assunto);
+      await sendForm({
+        assunto: `[Site ITBSS] Contato: ${assunto} (${data.nome})`,
+        email: data.email,
+        campos: {
+          "Formulário": "Contato",
+          "Nome completo": data.nome,
+          "Telefone/WhatsApp": data.telefone,
+          "Cidade/UF": data.cidade,
+          "Assunto": assunto,
+          "Mensagem": data.mensagem,
+        },
+        respostaAutomatica:
+          "Mensagem enviada com sucesso! Obrigado pelo contato com o ITBSS. Nossa equipe responderá o mais breve possível.",
+      });
+      setSubmitted(true);
+      reset();
+    } catch (err) {
+      console.error(err);
+      setSendError(true);
+    }
   };
 
   return (
@@ -135,7 +172,8 @@ export function Contato() {
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+              <form onSubmit={handleSubmit(onSubmit)} className="relative space-y-5">
+                <Honeypot />
                 <Input
                   label="Nome completo"
                   placeholder="Digite seu nome"
@@ -166,14 +204,7 @@ export function Contato() {
                   label="Assunto"
                   {...register("assunto")}
                   error={errors.assunto?.message}
-                  options={[
-                    { label: "Apoiar", value: "apoiar" },
-                    { label: "Voluntário", value: "voluntario" },
-                    { label: "Parceria educacional", value: "educacional" },
-                    { label: "Levar para minha cidade", value: "cidade" },
-                    { label: "Imprensa", value: "imprensa" },
-                    { label: "Outros", value: "outros" },
-                  ]}
+                  options={ASSUNTO_OPTIONS}
                 />
                 <Textarea
                   label="Mensagem"
@@ -184,6 +215,9 @@ export function Contato() {
                 <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
                   {isSubmitting ? "Enviando..." : "Enviar"}
                 </Button>
+                {sendError && (
+                  <p role="alert" className="text-sm text-danger text-center font-medium">{MENSAGEM_ERRO}</p>
+                )}
                 <p className="text-xs text-grayui text-center">
                   Ao enviar, você concorda com o uso dos seus dados para retorno de contato. Não compartilhamos suas informações com terceiros.
                 </p>

@@ -4,6 +4,7 @@ import { Inicio } from "@/components/sections/Inicio";
 import { Projeto } from "@/components/sections/Projeto";
 import { ComoFunciona } from "@/components/sections/ComoFunciona";
 import { Impacto } from "@/components/sections/Impacto";
+import { Rota } from "@/components/sections/Rota";
 import { Apoiar } from "@/components/sections/Apoiar";
 import { Voluntario } from "@/components/sections/Voluntario";
 import { Formacao } from "@/components/sections/Formacao";
@@ -19,6 +20,7 @@ export default function Home() {
         <Projeto />
         <ComoFunciona />
         <Impacto />
+        <Rota />
         <Apoiar />
         <Voluntario />
         <Formacao />

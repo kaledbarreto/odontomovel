@@ -12,6 +12,8 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Select } from "@/components/ui/Select";
+import { Honeypot } from "@/components/ui/Honeypot";
+import { sendForm, optionLabel, isSpam, MENSAGEM_ERRO } from "@/lib/formsubmit";
 import { Building2, Package, Truck, GraduationCap, Users, CheckCircle2, CheckCircle } from "lucide-react";
 
 const formSchema = z.object({
@@ -26,6 +28,28 @@ const formSchema = z.object({
 });
 
 type FormData = z.infer<typeof formSchema>;
+
+const TIPO_APOIO_OPTIONS = [
+  { label: "Patrocínio institucional", value: "patrocinio" },
+  { label: "Insumos", value: "insumos" },
+  { label: "Logística/manutenção", value: "logistica" },
+  { label: "Formação ASB", value: "formacao" },
+  { label: "Parceria institucional", value: "parceria" },
+];
+
+const FAIXA_OPTIONS = [
+  { label: "Até R$ 5.000", value: "ate5k" },
+  { label: "R$ 5.000 a R$ 20.000", value: "5k20k" },
+  { label: "R$ 20.000 a R$ 50.000", value: "20k50k" },
+  { label: "Acima de R$ 50.000", value: "acima50k" },
+  { label: "A definir", value: "adefinir" },
+];
+
+const PRAZO_OPTIONS = [
+  { label: "Imediato", value: "imediato" },
+  { label: "30–60 dias", value: "3060" },
+  { label: "90+ dias", value: "90mais" },
+];
 
 const modelos = [
   {
@@ -76,10 +100,38 @@ export function Apoiar() {
     resolver: zodResolver(formSchema),
   });
 
-  const onSubmit = async (_data: FormData) => {
-    await new Promise((r) => setTimeout(r, 1000));
-    setSubmitted(true);
-    reset();
+  const [sendError, setSendError] = useState(false);
+
+  const onSubmit = async (data: FormData, event?: React.BaseSyntheticEvent) => {
+    setSendError(false);
+    if (isSpam(event)) {
+      setSubmitted(true);
+      return;
+    }
+    try {
+      const tipo = optionLabel(TIPO_APOIO_OPTIONS, data.tipo_apoio);
+      await sendForm({
+        assunto: `[Site ITBSS] Parceria: ${tipo} (${data.empresa})`,
+        email: data.email,
+        campos: {
+          "Formulário": "Quero apoiar (parceria)",
+          "Empresa/Instituição": data.empresa,
+          "Cargo": data.cargo,
+          "Tipo de apoio": tipo,
+          "Faixa de investimento": optionLabel(FAIXA_OPTIONS, data.faixa_investimento),
+          "Prazo de interesse": optionLabel(PRAZO_OPTIONS, data.prazo),
+          "Como conheceu o projeto": data.como_conheceu,
+          "Mensagem": data.mensagem,
+        },
+        respostaAutomatica:
+          "Recebemos seu interesse em apoiar o ITBSS. Em breve entraremos em contato com os próximos passos.",
+      });
+      setSubmitted(true);
+      reset();
+    } catch (err) {
+      console.error(err);
+      setSendError(true);
+    }
   };
 
   return (
@@ -161,7 +213,8 @@ export function Apoiar() {
               <p className="text-grayui mt-2">Em breve entraremos em contato com os próximos passos.</p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+            <form onSubmit={handleSubmit(onSubmit)} className="relative space-y-5">
+              <Honeypot />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <Input label="Empresa/Instituição" placeholder="Nome da empresa" {...register("empresa")} error={errors.empresa?.message} />
                 <Input label="Cargo" placeholder="Seu cargo" {...register("cargo")} />
@@ -171,34 +224,18 @@ export function Apoiar() {
                 label="Tipo de apoio"
                 {...register("tipo_apoio")}
                 error={errors.tipo_apoio?.message}
-                options={[
-                  { label: "Patrocínio institucional", value: "patrocinio" },
-                  { label: "Insumos", value: "insumos" },
-                  { label: "Logística/manutenção", value: "logistica" },
-                  { label: "Formação ASB", value: "formacao" },
-                  { label: "Parceria institucional", value: "parceria" },
-                ]}
+                options={TIPO_APOIO_OPTIONS}
               />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <Select
                   label="Faixa de investimento (opcional)"
                   {...register("faixa_investimento")}
-                  options={[
-                    { label: "Até R$ 5.000", value: "ate5k" },
-                    { label: "R$ 5.000 a R$ 20.000", value: "5k20k" },
-                    { label: "R$ 20.000 a R$ 50.000", value: "20k50k" },
-                    { label: "Acima de R$ 50.000", value: "acima50k" },
-                    { label: "A definir", value: "adefinir" },
-                  ]}
+                  options={FAIXA_OPTIONS}
                 />
                 <Select
                   label="Prazo de interesse"
                   {...register("prazo")}
-                  options={[
-                    { label: "Imediato", value: "imediato" },
-                    { label: "30–60 dias", value: "3060" },
-                    { label: "90+ dias", value: "90mais" },
-                  ]}
+                  options={PRAZO_OPTIONS}
                 />
               </div>
               <Input label="Como conheceu o projeto?" placeholder="Indicação, redes sociais…" {...register("como_conheceu")} />
@@ -206,6 +243,9 @@ export function Apoiar() {
               <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
                 {isSubmitting ? "Enviando..." : "Quero conversar sobre parceria"}
               </Button>
+              {sendError && (
+                <p role="alert" className="text-sm text-danger text-center font-medium">{MENSAGEM_ERRO}</p>
+              )}
               <p className="text-xs text-grayui text-center">
                 Ao enviar, você concorda com o uso dos seus dados para retorno de contato. Não compartilhamos suas informações com terceiros.
               </p>

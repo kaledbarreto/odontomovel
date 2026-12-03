@@ -6,7 +6,8 @@ import { useEffect, useRef } from "react";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import { Link } from "react-scroll";
+import { Link, scroller } from "react-scroll";
+import { rota } from "@/lib/rota";
 import { User, Quote, MapPin, ChevronRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
@@ -15,12 +16,21 @@ import "swiper/css/pagination";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { NaImprensa } from "./NaImprensa";
 
-const Map = dynamic(() => import("./MapComponent"), {
+const RotaMap = dynamic(() => import("./RotaMap"), {
   ssr: false,
   loading: () => (
     <div className="w-full h-full bg-primary-900/40 animate-pulse rounded-2xl" />
   ),
 });
+
+// Só as paradas que já aconteceram (status "passado" em lib/rota.ts).
+const paradasPassadas = rota.filter((p) => p.status === "passado");
+
+// Clique num ponto: seleciona a parada na seção Rota e rola até ela.
+function abrirNaRota(id: string) {
+  window.dispatchEvent(new CustomEvent("rota:select", { detail: id }));
+  scroller.scrollTo("rota", { smooth: true, duration: 600 });
+}
 
 function useCounter(target: number, duration = 2) {
   const nodeRef = useRef<HTMLSpanElement>(null);
@@ -185,13 +195,13 @@ export function Impacto() {
                 Atuando em diferentes municípios/estados, conforme planejamento anual, parcerias e condições de operação.
               </p>
             </div>
-            <div className="relative flex-1 min-h-[320px] rounded-2xl overflow-hidden border border-white/10 shadow-elevated">
-              <Map />
+            <div className="relative flex-1 min-h-[360px] rounded-2xl overflow-hidden border border-white/10 shadow-elevated bg-white">
+              <RotaMap paradas={paradasPassadas} onSelect={abrirNaRota} />
             </div>
             <div className="flex flex-wrap gap-2">
               <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-primary-200 text-xs font-medium">
                 <MapPin className="w-3 h-3 text-green-400" />
-                55 territórios visitados
+                +55 territórios visitados
               </span>
             </div>
           </motion.div>

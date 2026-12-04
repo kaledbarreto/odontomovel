@@ -28,8 +28,8 @@ const config: Config = {
         heading: ["var(--font-montserrat)", "sans-serif"],
       },
       fontSize: {
-        h1: "clamp(2.75rem, 5vw, 3.25rem)",
-        h2: "clamp(1.75rem, 4vw, 2.125rem)",
+        h1: "clamp(1.875rem, 4vw + 1rem, 3.25rem)",
+        h2: "clamp(1.5rem, 3vw + 0.75rem, 2.125rem)",
         h3: "clamp(1.25rem, 3vw, 1.5rem)",
       },
       spacing: {

@@ -27,6 +27,10 @@ const RotaMap = dynamic(() => import("./RotaMap"), {
 // Paradas de lib/rota.ts no modo compacto: realizadas em azul, a próxima em amarelo.
 const paradasMapa = rota;
 
+// Lógica da contagem real de territórios (28), desativada: o site exibe "+55" a pedido do cliente.
+// const TOTAL_TERRITORIOS_MAPA =
+//   missoesHistoricas.length + rota.filter((p) => p.status === "passado").length;
+
 // Clique num ponto: seleciona a parada na seção Rota e rola até ela.
 function abrirNaRota(id: string) {
   window.dispatchEvent(new CustomEvent("rota:select", { detail: id }));
@@ -55,14 +59,14 @@ function StatCard({ value, label, suffix = "", index }: { value: number; label: 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.1, duration: 0.6, ease: "easeOut" }}
-      className="group relative flex flex-col items-center text-center p-6 md:p-8"
+      className="group relative flex flex-col items-center text-center px-3 py-5 sm:p-6 md:p-8"
     >
       <div className="absolute inset-0 bg-white/5 rounded-2xl border border-white/10 group-hover:bg-white/10 group-hover:border-green-400/30 transition-all duration-500" />
-      <span ref={nodeRef} className="relative text-4xl md:text-5xl font-heading font-black text-green-400 tracking-tight">
+      <span ref={nodeRef} className="relative text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-heading font-black text-green-400 tracking-tight tabular-nums whitespace-nowrap">
         <motion.span>{display}</motion.span>
         <span>{suffix}</span>
       </span>
-      <span className="relative mt-3 text-sm md:text-base font-medium text-primary-200 leading-snug max-w-[140px]">{label}</span>
+      <span className="relative mt-2 sm:mt-3 text-xs xs:text-sm md:text-base font-medium text-primary-200 leading-snug max-w-[140px]">{label}</span>
     </motion.div>
   );
 }
@@ -70,7 +74,11 @@ function StatCard({ value, label, suffix = "", index }: { value: number; label: 
 const stats = [
   { value: 56690, suffix: "+", label: "Pacientes Atendidos" },
   { value: 177000, suffix: "+", label: "Procedimentos Odontológicos realizados" },
-  { value: 28, suffix: "+", label: "Territórios Atendidos" },
+  // Territórios: exibindo "+55" a pedido do cliente.
+  // Contagem real pelo cronograma (docs/Cronograma das Missões da AZB.docx) = 28 locais distintos:
+  // 26 em lib/missoes.ts + Barra de Serinhaém e Jatimane (lib/rota.ts). Para voltar a ela, use:
+  // { value: TOTAL_TERRITORIOS_MAPA, suffix: "", label: "Territórios Atendidos" },
+  { value: 55, suffix: "+", label: "Territórios Atendidos" },
   { value: 820, suffix: "+", label: "Dentistas Voluntários (Brasil / Alemanha)" },
 ];
 
@@ -131,7 +139,7 @@ export function Impacto() {
           <h2 className="text-h1 font-heading font-black text-white leading-tight mb-5">
             Impacto que se mede em sorrisos e em oportunidades.
           </h2>
-          <p className="text-lg text-primary-300 leading-relaxed">
+          <p className="text-base sm:text-lg text-primary-300 leading-relaxed">
             O ITBSS não é só atendimento clínico. A cada ciclo, levamos prevenção, mobilização e prática para formandos em ASB. Quem passa pelo programa sai com mais do que um tratamento no dente.
           </p>
         </motion.div>
@@ -160,7 +168,7 @@ export function Impacto() {
           </div>
 
           {/* Mosaic: 1 wide + 4 smaller */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 h-[320px] md:h-[260px]">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 h-[300px] sm:h-[320px] md:h-[260px]">
             <PhotoSlot
               src="/images/impact01.JPG"
               alt="ITBSS em missão"
@@ -169,10 +177,10 @@ export function Impacto() {
             <PhotoSlot src="/images/impact02.JPG" alt="Atendimento clínico" className="h-full" />
             <PhotoSlot src="/images/impact03.JPG" alt="Comunidade atendida" className="h-full" />
           </div>
-          <div className="grid grid-cols-3 gap-3 mt-3">
-            <PhotoSlot src="/images/impact04.JPG" alt="Equipe de voluntários" className="h-40" />
-            <PhotoSlot src="/images/impact05.JPG" alt="Prevenção e educação" className="h-40" />
-            <PhotoSlot src="/images/impact06.JPG" alt="Prática ASB em campo" className="h-40" />
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 mt-2 sm:mt-3">
+            <PhotoSlot src="/images/impact04.JPG" alt="Equipe de voluntários" className="h-28 sm:h-40" />
+            <PhotoSlot src="/images/impact05.JPG" alt="Prevenção e educação" className="h-28 sm:h-40" />
+            <PhotoSlot src="/images/impact06.JPG" alt="Prática ASB em campo" className="h-28 sm:h-40" />
           </div>
         </motion.div>
 
@@ -196,13 +204,14 @@ export function Impacto() {
                 Atuando em diferentes municípios/estados, conforme planejamento anual, parcerias e condições de operação.
               </p>
             </div>
-            <div className="relative flex-1 min-h-[360px] rounded-2xl overflow-hidden border border-white/10 shadow-elevated bg-white">
+            <div className="relative flex-1 min-h-[320px] sm:min-h-[360px] rounded-2xl overflow-hidden border border-white/10 shadow-elevated bg-white">
               <RotaMap paradas={paradasMapa} historico={missoesHistoricas} onSelect={abrirNaRota} compact />
             </div>
             <div className="flex flex-wrap gap-2">
               <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-primary-200 text-xs font-medium">
                 <MapPin className="w-3 h-3 text-green-400" />
-                28 territórios visitados
+                {/* Contagem real pelo cronograma: {TOTAL_TERRITORIOS_MAPA} territórios visitados (28) */}
+                +55 territórios visitados
               </span>
             </div>
           </motion.div>
@@ -218,7 +227,7 @@ export function Impacto() {
             <div className="absolute top-6 right-6 opacity-10">
               <Quote className="w-24 h-24 text-green-400" />
             </div>
-            <div className="p-8 md:p-10 h-full flex flex-col">
+            <div className="p-6 sm:p-8 md:p-10 h-full flex flex-col">
               <div className="flex items-center gap-2 mb-8">
                 <div className="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center">
                   <Quote className="w-4 h-4 text-white" />
@@ -235,8 +244,8 @@ export function Impacto() {
               >
                 {depoimentos.map((dep, idx) => (
                   <SwiperSlide key={idx}>
-                    <div className="flex flex-col justify-between h-full min-h-[260px]">
-                      <p className="text-xl md:text-2xl font-medium text-white/90 leading-relaxed italic mb-8">&ldquo;{dep.text}&rdquo;</p>
+                    <div className="flex flex-col justify-between h-full min-h-[220px] sm:min-h-[260px]">
+                      <p className="text-lg sm:text-xl md:text-2xl font-medium text-white/90 leading-relaxed italic mb-6 sm:mb-8">&ldquo;{dep.text}&rdquo;</p>
                       <div className="flex items-center gap-4">
                         <div className="w-12 h-12 rounded-full bg-green-500/20 border-2 border-green-400/40 flex items-center justify-center shrink-0">
                           <User className="w-5 h-5 text-green-400" />
@@ -262,16 +271,16 @@ export function Impacto() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
+          className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4"
         >
           <Link to="apoio" smooth={true} duration={500}>
-            <Button size="lg" className="group">
+            <Button size="lg" className="group w-full sm:w-auto text-base sm:text-lg px-6 sm:px-8">
               Quero apoiar para ampliar esse impacto
               <ChevronRight className="w-5 h-5 ml-1 group-hover:translate-x-1 transition-transform" />
             </Button>
           </Link>
           <Link to="voluntario" smooth={true} duration={500}>
-            <button className="flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 text-white/80 hover:border-white/40 hover:text-white transition-all text-sm font-medium">
+            <button className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-white/20 text-white/80 hover:border-white/40 hover:text-white transition-all text-sm font-medium">
               Quero ser voluntário(a)
               <ChevronRight className="w-4 h-4" />
             </button>

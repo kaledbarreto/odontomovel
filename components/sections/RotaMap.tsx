@@ -17,15 +17,36 @@ function escapeHtml(s: string) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 }
 
+/** Ponto pequeno do mapa compacto; com mais de uma missão no local, mostra a quantidade dentro do ponto. */
+function dotIcon(count: number, extraClass = "") {
+  const multi = count > 1;
+  const size = multi ? 20 : 14;
+  return L.divIcon({
+    html: `<div class="rota-hist-dot ${multi ? "rota-hist-dot--multi" : ""} ${extraClass}">${multi ? count : ""}</div>`,
+    className: "rota-divicon",
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size / 2],
+  });
+}
+
+/** Tooltip (hover / toque) com todas as missões feitas no local. */
+function missoesTooltip(titulo: string, local: string, missoes: string[]) {
+  const total = missoes.length;
+  const badge =
+    total > 1 ? `<span class="rota-tt-badge">${total} missões neste local</span>` : "";
+  const itens = missoes.map((m) => `<li>${escapeHtml(m)}</li>`).join("");
+  return `<strong>${escapeHtml(titulo)}</strong><br/><span class="rota-hist-anos">${escapeHtml(local)}</span>${badge}<ul class="rota-tt-list">${itens}</ul>`;
+}
+
+function paradaMissoes(p: RotaParada) {
+  const atual = p.status === "passado" ? p.periodo : `${p.periodo} (próxima ação)`;
+  return [...(p.missoesAnteriores ?? []), atual];
+}
+
 function buildIcon(parada: RotaParada, active: boolean, compact = false) {
   if (compact) {
     const upcoming = parada.status !== "passado" ? "rota-hist-dot--upcoming" : "";
-    return L.divIcon({
-      html: `<div class="rota-hist-dot ${upcoming} ${active ? "rota-pin--active" : ""}"></div>`,
-      className: "rota-divicon",
-      iconSize: [14, 14],
-      iconAnchor: [7, 7],
-    });
+    return dotIcon(paradaMissoes(parada).length, `${upcoming} ${active ? "rota-pin--active" : ""}`);
   }
   const isCurrent = parada.status === "atual";
   const scale = active ? "rota-pin--active" : "";
@@ -63,8 +84,6 @@ interface RotaMapProps {
   compact?: boolean;
 }
 
-const HIST_ICON = () =>
-  L.divIcon({ html: '<div class="rota-hist-dot"></div>', className: "rota-divicon", iconSize: [14, 14], iconAnchor: [7, 7] });
 
 export default function RotaMap({ paradas, activeId, onSelect, historico, compact = false }: RotaMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -80,7 +99,15 @@ export default function RotaMap({ paradas, activeId, onSelect, historico, compac
     if (!el) return;
 
     // zoomSnap fracionado deixa o enquadramento mais justo (pontos próximos ficam separados).
-    const map = L.map(el, { scrollWheelZoom: false, zoomControl: true, zoomSnap: 0.25, zoomDelta: 1 });
+    // Em telas de toque, arrastar com um dedo rola a página (não o mapa); pinça e botões +/- continuam dando zoom.
+    const isTouch = window.matchMedia("(pointer: coarse)").matches;
+    const map = L.map(el, {
+      scrollWheelZoom: false,
+      zoomControl: true,
+      zoomSnap: 0.25,
+      zoomDelta: 1,
+      dragging: !isTouch,
+    });
     mapRef.current = map;
     firstRunRef.current = true;
 
@@ -98,8 +125,8 @@ export default function RotaMap({ paradas, activeId, onSelect, historico, compac
     });
 
     (historico ?? []).forEach((h) => {
-      const text = `<strong>${escapeHtml(h.nome)}</strong><br/>${escapeHtml(`${h.municipio}/${h.uf}`)}<br/><span class="rota-hist-anos">${escapeHtml(h.anos)}</span>`;
-      L.marker(h.coords, { icon: HIST_ICON(), keyboard: true, title: `${h.nome} (${h.municipio}/${h.uf})` })
+      const text = missoesTooltip(h.nome, `${h.municipio}/${h.uf}`, h.missoes);
+      L.marker(h.coords, { icon: dotIcon(h.missoes.length), keyboard: true, title: `${h.nome} (${h.municipio}/${h.uf})` })
         .bindTooltip(text, { direction: "top", offset: [0, -8], className: "rota-hist-tooltip" })
         .addTo(map);
     });
@@ -115,9 +142,8 @@ export default function RotaMap({ paradas, activeId, onSelect, historico, compac
         .on("click", () => onSelectRef.current?.(p.id))
         .addTo(map);
       if (compact) {
-        const quando = p.status === "passado" ? escapeHtml(p.periodo) : `Próxima ação · ${escapeHtml(p.periodo)}`;
         marker.bindTooltip(
-          `<strong>${escapeHtml(p.cidade)}</strong><br/>${escapeHtml(`${p.subtitulo ?? p.cidade}/${p.uf}`)}<br/><span class="rota-hist-anos">${quando}</span>`,
+          missoesTooltip(p.cidade, `${p.subtitulo ?? p.cidade}/${p.uf}`, paradaMissoes(p)),
           { direction: "top", offset: [0, -8], className: "rota-hist-tooltip" }
         );
       }
@@ -184,7 +210,22 @@ export default function RotaMap({ paradas, activeId, onSelect, historico, compac
           width: 14px; height: 14px; border-radius: 9999px; background: #284679;
           border: 2px solid #FEFEFE; box-shadow: 0 2px 6px rgba(16, 24, 40, 0.3); cursor: pointer;
         }
+        .rota-hist-dot--multi {
+          width: 20px; height: 20px; display: flex; align-items: center; justify-content: center;
+          font-family: var(--font-inter), sans-serif; font-size: 10px; font-weight: 700; line-height: 1; color: #FEFEFE;
+        }
         .rota-hist-dot--upcoming { background: #F7CF4A; border-color: #A88615; }
+        .rota-hist-dot--upcoming.rota-hist-dot--multi { color: #101828; }
+        .rota-tt-badge {
+          display: inline-block; margin-top: 6px; padding: 1px 8px; border-radius: 9999px;
+          background: #EDF7F2; color: #2F7A50; font-size: 11px; font-weight: 600;
+        }
+        .rota-tt-list { margin: 6px 0 0; padding: 0; list-style: none; }
+        .rota-tt-list li { position: relative; padding-left: 12px; color: #101828; white-space: nowrap; }
+        .rota-tt-list li::before {
+          content: ""; position: absolute; left: 0; top: 0.6em; width: 5px; height: 5px;
+          border-radius: 9999px; background: #4DAD75;
+        }
         .rota-hist-tooltip {
           font-family: var(--font-inter), sans-serif; font-size: 12px; line-height: 1.4; color: #101828;
           border: 1px solid #D0D5DD; border-radius: 8px; box-shadow: 0 4px 12px rgba(16, 24, 40, 0.15);

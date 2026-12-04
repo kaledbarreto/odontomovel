@@ -106,7 +106,7 @@ export function NaImprensa() {
             <Newspaper className="w-3.5 h-3.5" />
             Na imprensa
           </span>
-          <h3 className="text-2xl md:text-3xl font-heading font-bold text-white leading-tight mb-4">
+          <h3 className="text-xl sm:text-2xl md:text-3xl font-heading font-bold text-white leading-tight mb-4">
             {materia.titulo}
           </h3>
           <p className="text-primary-300 leading-relaxed mb-6">{materia.resumo}</p>

@@ -29,6 +29,8 @@ export interface RotaParada {
   /** Lista "Como estamos nos preparando" (usada em paradas futuras) */
   preparacao?: string[];
   observacao?: string;
+  /** Missões anteriores da AZB no mesmo local (fonte: docs/Cronograma das Missões da AZB.docx), em ordem cronológica */
+  missoesAnteriores?: string[];
   /** Link do Google Maps; se não houver, é gerado a partir de cidade/UF */
   googleMapsUrl?: string;
   fotos: RotaFoto[];
@@ -54,6 +56,7 @@ export const rota: RotaParada[] = [
     ],
     observacao:
       "A AZB realizou a primeira ação de atendimento odontológico em Barra de Serinhaém em 2005 e voltou a atender a comunidade várias vezes.",
+    missoesAnteriores: ["out 2005", "out – nov 2006", "set – nov 2019"],
     googleMapsUrl: "https://maps.app.goo.gl/axvQkhhNJU1JPuUq5",
     fotos: [
       { src: "/images/serinhaem01.jpeg", alt: "Ação do ITBSS em Barra de Serinhaém" },
@@ -80,6 +83,7 @@ export const rota: RotaParada[] = [
     ],
     observacao:
       "A AZB atendeu a população de Jatimane pela primeira vez em 2004 e voltou várias vezes para dar continuidade ao atendimento.",
+    missoesAnteriores: ["dez 2004", "out – nov 2006", "nov 2019 – jan 2020"],
     googleMapsUrl: "https://maps.app.goo.gl/ATZXVCFMV78cYSGE6",
     fotos: [
       { src: "/images/jatimane01.jpeg", alt: "Caminhão do ITBSS a caminho de Jatimane pela praia" },

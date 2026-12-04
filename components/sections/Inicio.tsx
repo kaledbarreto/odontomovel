@@ -21,7 +21,7 @@ export function Inicio() {
       <section
         id="inicio"
         ref={heroRef}
-        className="relative min-h-screen flex flex-col overflow-hidden"
+        className="relative min-h-[100svh] lg:min-h-screen flex flex-col overflow-hidden"
         style={{ background: "linear-gradient(160deg, #0C1625 0%, #13233A 40%, #1B3050 70%, #223C67 100%)" }}
       >
         {/* Background blobs */}
@@ -46,7 +46,7 @@ export function Inicio() {
         />
 
         {/* ── Content ── */}
-        <motion.div style={{ y: textY, opacity }} className="relative z-10 flex-1 flex flex-col justify-center pt-28 pb-16">
+        <motion.div style={{ y: textY, opacity }} className="relative z-10 flex-1 flex flex-col justify-center pt-24 pb-10 lg:pt-28 lg:pb-16">
           <Container>
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-12 xl:gap-16 items-center">
 
@@ -57,7 +57,7 @@ export function Inicio() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.1 }}
-                  className="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-full border border-yellow-500/40 bg-yellow-500/10"
+                  className="inline-flex items-center gap-2 mb-6 lg:mb-8 px-4 py-2 rounded-full border border-yellow-500/40 bg-yellow-500/10"
                 >
                   <span className="text-yellow-400 text-xs font-bold uppercase tracking-widest">Saúde Bucal Gratuita · Brasil</span>
                 </motion.div>
@@ -67,8 +67,8 @@ export function Inicio() {
                   initial={{ opacity: 0, y: 40 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="font-heading font-black leading-[1.05] tracking-tight mb-8 text-white"
-                  style={{ fontSize: "clamp(2.4rem, 5vw, 4.2rem)" }}
+                  className="font-heading font-black leading-[1.08] tracking-tight mb-6 lg:mb-8 text-white"
+                  style={{ fontSize: "clamp(2rem, 4.5vw + 0.75rem, 4.2rem)" }}
                 >
                   ITBSS:{" "}
                   <span style={{
@@ -87,7 +87,7 @@ export function Inicio() {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, delay: 0.35 }}
-                  className="text-lg md:text-xl text-primary-200 mb-12 max-w-2xl leading-relaxed"
+                  className="text-base sm:text-lg md:text-xl text-primary-200 mb-8 lg:mb-12 max-w-2xl leading-relaxed"
                 >
                   Um consultório odontológico sobre rodas que leva atendimento, prevenção e formação de mão de obra local para comunidades em situação de vulnerabilidade no Brasil.
                 </motion.p>
@@ -97,15 +97,15 @@ export function Inicio() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.5 }}
-                  className="flex flex-col sm:flex-row gap-4 mb-14"
+                  className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-10 lg:mb-14"
                 >
                   <Link to="apoio" smooth={true} duration={600}>
-                    <Button size="lg" className="w-full sm:w-auto">
+                    <Button size="lg" className="w-full sm:w-auto text-base sm:text-lg px-6 sm:px-8">
                       Quero apoiar o projeto
                     </Button>
                   </Link>
                   <Link to="voluntario" smooth={true} duration={600}>
-                    <button className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 rounded-full border-2 border-white/20 text-white text-lg font-semibold hover:border-white/50 hover:bg-white/5 transition-all duration-300">
+                    <button className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full border-2 border-white/20 text-white text-base sm:text-lg font-semibold hover:border-white/50 hover:bg-white/5 transition-all duration-300">
                       Quero ser voluntário(a)
                       <ChevronRight className="w-5 h-5" />
                     </button>
@@ -124,7 +124,7 @@ export function Inicio() {
                     { icon: <Smile className="w-4 h-4" />, value: "+177 mil", label: "Procedimentos odontológicos" },
                     { icon: <HeartHandshake className="w-4 h-4" />, value: "+800", label: "Dentistas voluntários (BRA/ALE)" },
                   ].map((stat, i) => (
-                    <div key={i} className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm">
+                    <div key={i} className="flex items-center gap-2.5 px-3.5 sm:px-4 py-2.5 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm">
                       <span className="text-green-400">{stat.icon}</span>
                       <div>
                         <div className="text-white font-black text-sm leading-none">{stat.value}</div>
@@ -179,7 +179,7 @@ export function Inicio() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2 }}
-          className="relative z-10 flex justify-center pb-10"
+          className="relative z-10 hidden sm:flex justify-center pb-10"
         >
           <Link to="projeto" smooth={true} duration={600} className="cursor-pointer">
             <motion.div
@@ -201,7 +201,7 @@ export function Inicio() {
 
       {/* ── O QUE FAZEMOS — 3 cards ─────────────────────────────── */}
       <section className="relative pt-16 pb-0 bg-[#0C1625] overflow-hidden">
-        <Container className="relative z-10 pb-24">
+        <Container className="relative z-10 pb-16 lg:pb-24">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -255,7 +255,7 @@ export function Inicio() {
                   className="w-full h-44 rounded-none rounded-t-2xl"
                 />
                 {/* Text */}
-                <div className="p-7">
+                <div className="p-6 sm:p-7">
                   <div className="w-14 h-14 rounded-2xl bg-green-500/10 border border-green-400/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-all duration-300">
                     {card.icon}
                   </div>

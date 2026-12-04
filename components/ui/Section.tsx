@@ -10,7 +10,7 @@ export const Section = React.forwardRef<HTMLElement, SectionProps>(({ className,
     <section 
       id={id} 
       ref={ref}
-      className={cn("min-h-screen py-20 xl:py-36 flex items-center relative overflow-hidden", className)} 
+      className={cn("lg:min-h-screen py-20 xl:py-36 flex items-center relative overflow-hidden", className)} 
       {...props}
     >
       {children}

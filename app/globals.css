@@ -9,8 +9,15 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  html,
+  body {
+    /* Evita scroll horizontal causado por elementos decorativos; `clip` não quebra position: sticky */
+    overflow-x: clip;
+  }
+
   body {
     @apply text-grafite bg-white font-sans;
+    -webkit-tap-highlight-color: transparent;
     font-size: 1rem;
     line-height: 1.5;
   }

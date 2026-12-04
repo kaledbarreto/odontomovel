@@ -89,7 +89,7 @@ export function Rota() {
           <h2 className="text-h1 font-heading font-black text-grafite leading-tight mb-5 text-balance">
             Por onde passamos, onde estamos e para onde vamos.
           </h2>
-          <p className="text-lg text-grayui leading-relaxed text-balance">
+          <p className="text-base sm:text-lg text-grayui leading-relaxed text-balance">
             Acompanhe a trajetória do consultório sobre rodas: cada parada é uma comunidade com mais acesso à saúde bucal.
           </p>
         </motion.div>
@@ -108,7 +108,7 @@ export function Rota() {
               const next = rota[i + 1];
               const segmentDone = next && next.status !== "futuro";
               return (
-                <li key={p.id} className="relative flex flex-col items-center w-36 md:w-auto">
+                <li key={p.id} className="relative flex flex-col items-center w-32 sm:w-36 md:w-auto">
                   {/* connector to next node */}
                   {next && (
                     <span
@@ -162,7 +162,7 @@ export function Rota() {
           <div className="relative h-[340px] md:h-[440px] lg:h-auto lg:min-h-[520px] rounded-2xl overflow-hidden border border-bordercolor shadow-card bg-white">
             <RotaMap paradas={rota} activeId={activeId} onSelect={setActiveId} />
             {/* Legend */}
-            <div className="absolute left-3 bottom-3 z-[400] flex flex-wrap gap-x-4 gap-y-1.5 rounded-xl bg-white/90 backdrop-blur px-3 py-2 border border-bordercolor text-[13px] text-grafite">
+            <div className="absolute left-2 right-2 sm:right-auto bottom-2 sm:left-3 sm:bottom-3 z-[400] flex flex-wrap gap-x-3 sm:gap-x-4 gap-y-1.5 rounded-xl bg-white/90 backdrop-blur px-3 py-2 border border-bordercolor text-xs sm:text-[13px] text-grafite">
               {rota.some((p) => p.status === "passado") && (
                 <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-green-500" />Já passamos</span>
               )}
@@ -187,7 +187,7 @@ export function Rota() {
                 className="flex flex-col flex-1"
               >
                 {/* Photos */}
-                <div className="relative h-64 md:h-72">
+                <div className="relative h-56 sm:h-64 md:h-72">
                   {active.fotos.length > 0 ? (
                     <Swiper
                       modules={[Pagination, Autoplay]}
@@ -244,7 +244,7 @@ export function Rota() {
                 </div>
 
                 {/* Info */}
-                <div className="p-6 md:p-7 flex flex-col flex-1">
+                <div className="p-5 sm:p-6 md:p-7 flex flex-col flex-1">
                   {/* Header: ícone à esquerda + uma única coluna de texto alinhada (título, subtítulo, data) */}
                   <div className="flex items-start gap-3.5">
                     <span className="mt-0.5 w-10 h-10 rounded-xl bg-primary-50 border border-primary-100 flex items-center justify-center shrink-0">
@@ -311,13 +311,32 @@ export function Rota() {
                     </div>
                   )}
 
+                  {active.missoesAnteriores && active.missoesAnteriores.length > 0 && (
+                    <div className="mt-4">
+                      <h4 className="text-sm font-heading font-bold text-grafite mb-2">
+                        Missões anteriores neste local
+                      </h4>
+                      <ul className="flex flex-wrap gap-2">
+                        {active.missoesAnteriores.map((m) => (
+                          <li
+                            key={m}
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-50 border border-green-200 text-xs font-medium text-green-700"
+                          >
+                            <Check className="w-3 h-3" strokeWidth={3} />
+                            {m}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
                   {active.status !== "passado" && (
-                    <div className="flex flex-wrap gap-3 mt-5">
+                    <div className="flex flex-col xs:flex-row flex-wrap gap-3 mt-5">
                       <Link to="apoio" smooth={true} duration={500}>
-                        <Button size="sm" variant="green">Quero apoiar esta missão</Button>
+                        <Button size="sm" variant="green" className="w-full xs:w-auto">Quero apoiar esta missão</Button>
                       </Link>
                       <Link to="voluntario" smooth={true} duration={500}>
-                        <Button size="sm" variant="outline">Quero ser voluntário(a)</Button>
+                        <Button size="sm" variant="outline" className="w-full xs:w-auto">Quero ser voluntário(a)</Button>
                       </Link>
                     </div>
                   )}
@@ -330,7 +349,7 @@ export function Rota() {
                       className="inline-flex items-center gap-1 text-sm font-semibold text-primary-500 hover:text-primary-700 transition-colors"
                     >
                       <ChevronLeft className="w-4 h-4" />
-                      Parada anterior
+                      <span className="hidden xs:inline">Parada anterior</span><span className="xs:hidden">Anterior</span>
                     </button>
                     <span className="text-[13px] text-grayui tabular-nums">
                       {activeIdx + 1} / {rota.length}
@@ -340,7 +359,7 @@ export function Rota() {
                       onClick={() => go(1)}
                       className="inline-flex items-center gap-1 text-sm font-semibold text-primary-500 hover:text-primary-700 transition-colors"
                     >
-                      Próxima parada
+                      <span className="hidden xs:inline">Próxima parada</span><span className="xs:hidden">Próxima</span>
                       <ChevronRight className="w-4 h-4" />
                     </button>
                   </div>
@@ -358,7 +377,7 @@ export function Rota() {
           className="flex justify-center mt-10"
         >
           <Link to="contato" smooth={true} duration={500}>
-            <Button size="lg" variant="outline">Quero levar o ITBSS para minha cidade</Button>
+            <Button size="lg" variant="outline" className="text-base sm:text-lg px-6 sm:px-8">Quero levar o ITBSS para minha cidade</Button>
           </Link>
         </motion.div>
       </Container>

@@ -50,7 +50,7 @@ export function Projeto() {
       <div className="w-full">
 
         {/* ── Hero foto ponta a ponta ── */}
-        <div className="relative w-full overflow-hidden" style={{ minHeight: 520 }}>
+        <div className="relative w-full overflow-hidden" style={{ minHeight: "clamp(420px, 60vh, 520px)" }}>
 
           {/* Camada de foto — troque por <Image> quando tiver o arquivo real */}
           <div
@@ -86,7 +86,7 @@ export function Projeto() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, ease: "easeOut" }}
-            className="relative z-10 flex flex-col items-center justify-center text-center px-6 py-28 md:py-36"
+            className="relative z-10 flex flex-col items-center justify-center text-center px-5 sm:px-6 py-20 sm:py-28 md:py-36"
           >
             {/* Badge */}
             <motion.span
@@ -102,8 +102,8 @@ export function Projeto() {
 
             {/* Título principal */}
             <h2
-              className="font-heading font-black text-white leading-[1.15] mb-8 max-w-4xl"
-              style={{ fontSize: "clamp(2rem, 4.5vw, 3.25rem)" }}
+              className="font-heading font-black text-white leading-[1.15] mb-6 sm:mb-8 max-w-4xl text-balance"
+              style={{ fontSize: "clamp(1.75rem, 4vw + 0.75rem, 3.25rem)" }}
             >
               Um projeto que conecta Brasil e Alemanha pela saúde e pela{" "}
               <span
@@ -124,7 +124,7 @@ export function Projeto() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.4 }}
-              className="text-white/70 text-lg md:text-xl max-w-2xl leading-relaxed"
+              className="text-white/70 text-base sm:text-lg md:text-xl max-w-2xl leading-relaxed"
             >
               Cooperação entre{" "}
               <span className="text-white font-semibold">AZB-Plus</span> (Alemanha) e{" "}
@@ -164,7 +164,7 @@ export function Projeto() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="group relative overflow-hidden rounded-2xl p-7 hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 cursor-default"
+              className="group relative overflow-hidden rounded-2xl p-6 sm:p-7 hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 cursor-default"
               style={{ backgroundColor: pilar.bg }}
             >
               <div className="relative z-10 w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
@@ -187,7 +187,7 @@ export function Projeto() {
             transition={{ duration: 0.6 }}
           >
             <span className="inline-block mb-4 text-xs font-bold uppercase tracking-widest text-primary-500">Princípios que nos guiam</span>
-            <h3 className="text-3xl font-heading font-black text-grafite leading-tight mb-8">
+            <h3 className="text-2xl sm:text-3xl font-heading font-black text-grafite leading-tight mb-6 sm:mb-8">
               Visão de futuro
             </h3>
             <p className="text-grayui mb-8 leading-relaxed">
@@ -206,16 +206,16 @@ export function Projeto() {
                   <div className="mt-0.5 w-6 h-6 rounded-full bg-primary-50 border border-primary-200 flex items-center justify-center shrink-0 group-hover:bg-primary-100 transition-colors">
                     <Check className="w-3.5 h-3.5 text-primary-500" />
                   </div>
-                  <span className="text-grafite font-medium text-lg leading-snug">{item}</span>
+                  <span className="text-grafite font-medium text-base sm:text-lg leading-snug">{item}</span>
                 </motion.li>
               ))}
             </ul>
 
             <div className="mt-10 pt-8 border-t border-bordercolor">
               <p className="text-xs uppercase tracking-widest text-grayui font-semibold mb-5">Parceiros institucionais</p>
-              <div className="flex items-center gap-6">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-6">
                 {["AZB-Plus", "ITBSS", "CRO-BA"].map((p) => (
-                  <div key={p} className="px-5 py-2.5 rounded-xl border border-bordercolor bg-graylight text-sm font-bold text-grayui">
+                  <div key={p} className="px-4 sm:px-5 py-2.5 rounded-xl border border-bordercolor bg-graylight text-sm font-bold text-grayui">
                     {p}
                   </div>
                 ))}
@@ -232,14 +232,14 @@ export function Projeto() {
             className="relative"
           >
             <div
-              className="relative overflow-hidden rounded-2xl p-8 md:p-10 border border-primary-100"
+              className="relative overflow-hidden rounded-2xl p-5 sm:p-8 md:p-10 border border-primary-100"
               style={{ background: "linear-gradient(145deg, #EEF1F7 0%, #EDF7F2 100%)" }}
             >
               <span className="inline-block mb-2 text-xs font-bold uppercase tracking-widest text-primary-500">Governança</span>
               <h3 className="text-2xl font-heading font-black text-grafite mb-2">Diretoria &amp; Conselho Fiscal</h3>
               <p className="text-grayui text-sm mb-8">Formalizados e atualizados em assembleia.</p>
 
-              <div className="grid grid-cols-2 gap-5">
+              <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-5">
                 {[
                   { name: "Dr. Gerd Pfeffer", role: "Presidente", photo: "/images/presidente.jpeg" },
                   { name: "Dr. Dirceu Silva Filho", role: "Vice-presidente", photo: "/images/vicepresidente.png" },
@@ -266,7 +266,7 @@ export function Projeto() {
                       </div>
                       <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-green-500 border-2 border-white" />
                     </div>
-                    <h4 className="font-bold text-grafite text-sm">{p.name}</h4>
+                    <h4 className="font-bold text-grafite text-[13px] sm:text-sm leading-snug text-balance">{p.name}</h4>
                     <p className="text-xs text-grayui mt-0.5">{p.role}</p>
                   </motion.div>
                 ))}

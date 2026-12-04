@@ -138,7 +138,7 @@ export function Voluntario() {
             <h2 className="text-h1 font-heading font-black text-white leading-tight mb-6">
               Profissionais que dedicam tempo e técnica às missões do ITBSS.
             </h2>
-            <p className="text-primary-100 text-lg leading-relaxed">
+            <p className="text-primary-100 text-base sm:text-lg leading-relaxed">
               O ITBSS funciona com profissionais comprometidos com a saúde e com o social. Buscamos dentistas e colaboradores que queiram participar de missões organizadas, com protocolos claros e efeito real em comunidades vulneráveis.
             </p>
           </div>
@@ -148,7 +148,7 @@ export function Voluntario() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="grid grid-cols-3 gap-3 h-56 md:h-72"
+            className="grid grid-cols-3 gap-2 sm:gap-3 h-48 sm:h-56 md:h-72"
           >
             <PhotoSlot
               src="/images/voluntary01.JPG"
@@ -207,7 +207,7 @@ export function Voluntario() {
           </div>
 
           {/* Right: form */}
-          <div className="bg-white text-grafite p-8 md:p-10 rounded-2xl shadow-elevated lg:sticky lg:top-28">
+          <div className="bg-white text-grafite p-5 sm:p-8 md:p-10 rounded-2xl shadow-elevated lg:sticky lg:top-28">
             <h3 className="text-2xl font-heading font-bold text-primary-700 mb-8 text-center">
               Quero me voluntariar
             </h3>

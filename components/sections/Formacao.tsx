@@ -22,14 +22,14 @@ export function Formacao() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-14"
+          className="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-4 mb-10 sm:mb-14"
         >
-          <PhotoSlot src="/images/03.JPG" alt="Prática supervisionada em ASB" className="h-56" />
-          <PhotoSlot src="/images/04.JPG" alt="Biossegurança e rotinas clínicas" className="h-56" />
-          <PhotoSlot src="/images/05.JPG" alt="Acompanhamento da equipe" className="h-56" />
+          <PhotoSlot src="/images/03.JPG" alt="Prática supervisionada em ASB" className="col-span-2 md:col-span-1 h-48 sm:h-56" />
+          <PhotoSlot src="/images/04.JPG" alt="Biossegurança e rotinas clínicas" className="h-32 sm:h-56" />
+          <PhotoSlot src="/images/05.JPG" alt="Acompanhamento da equipe" className="h-32 sm:h-56" />
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 xl:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 xl:gap-20 items-center">
 
           {/* Left: Copy */}
           <motion.div
@@ -44,7 +44,7 @@ export function Formacao() {
             <h2 className="text-h1 font-heading font-black text-grafite leading-tight mb-6">
               Formação prática local: inclusão produtiva dentro do próprio território.
             </h2>
-            <p className="text-lg text-grayui leading-relaxed mb-8">
+            <p className="text-base sm:text-lg text-grayui leading-relaxed mb-8">
               Durante a permanência do OdontoMóvel na comunidade, oferecemos oportunidade formativa para
               estudantes da ASB exercerem a prática exigida para conclusão da formação. A vivência
               acontece de forma aplicada, com acompanhamento da equipe.

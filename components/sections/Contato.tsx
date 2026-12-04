@@ -106,7 +106,7 @@ export function Contato() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-grayui mb-10 text-lg leading-relaxed"
+              className="text-grayui mb-8 sm:mb-10 text-base sm:text-lg leading-relaxed"
             >
               Quer apoiar, ser voluntário ou propor uma parceria? Preencha o formulário ao lado. Respondemos em até 48 horas úteis.
             </motion.p>
@@ -131,7 +131,7 @@ export function Contato() {
                   </div>
                   <div>
                     <div className="text-xs text-grayui font-medium">{c.label}</div>
-                    <div className="font-semibold text-grafite text-sm">{c.value}</div>
+                    <div className="font-semibold text-grafite text-sm break-all">{c.value}</div>
                   </div>
                 </motion.div>
               ))}
@@ -162,7 +162,7 @@ export function Contato() {
           </div>
 
           {/* Right: form */}
-          <div className="bg-white p-8 md:p-10 rounded-2xl shadow-elevated border border-bordercolor">
+          <div className="bg-white p-5 sm:p-8 md:p-10 rounded-2xl shadow-elevated border border-bordercolor">
             {submitted ? (
               <div className="text-center py-10">
                 <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />

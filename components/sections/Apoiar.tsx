@@ -140,7 +140,7 @@ export function Apoiar() {
         <div className="text-center max-w-3xl mx-auto mb-10">
           <span className="inline-block mb-5 px-4 py-1.5 rounded-full border border-primary-200 bg-primary-50 text-primary-600 text-sm font-semibold tracking-wide uppercase">Como Apoiar</span>
           <h2 className="text-h1 font-heading font-black text-grafite mb-4">Parcerias que garantem continuidade, qualidade e escala.</h2>
-          <p className="text-grayui text-lg leading-relaxed">
+          <p className="text-grayui text-base sm:text-lg leading-relaxed">
             Para manter e expandir o ITBSS, buscamos parceiros com interesse genuíno em saúde pública e inclusão social. O apoio vai direto para custeio das missões, insumos e formação local.
           </p>
         </div>
@@ -157,7 +157,7 @@ export function Apoiar() {
             >
               {/* Colored top accent bar */}
               <div className={`h-1 w-full bg-gradient-to-r ${modelo.accent}`} />
-              <div className="p-8">
+              <div className="p-6 sm:p-8">
                 <div className="flex items-start justify-between mb-6">
                   <div className={`w-14 h-14 ${modelo.iconBg} rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
                     {modelo.icon}
@@ -180,7 +180,7 @@ export function Apoiar() {
             style={{ background: "linear-gradient(135deg, #284679 0%, #1B3050 100%)" }}
           >
             <div className="h-1 w-full bg-gradient-to-r from-green-400 to-green-500" />
-            <div className="p-8">
+            <div className="p-6 sm:p-8">
               <h3 className="text-xl font-heading font-bold text-white mb-5">Contrapartidas aos Parceiros</h3>
               <ul className="space-y-4">
                 {[
@@ -201,7 +201,7 @@ export function Apoiar() {
           </motion.div>
         </div>
 
-        <div className="max-w-3xl mx-auto bg-white p-8 md:p-12 rounded-2xl shadow-elevated border border-bordercolor">
+        <div className="max-w-3xl mx-auto bg-white p-5 sm:p-8 md:p-12 rounded-2xl shadow-elevated border border-bordercolor">
           <h2 className="text-2xl md:text-3xl font-heading font-bold text-primary-700 mb-8 text-center">
             Quero ser parceiro
           </h2>

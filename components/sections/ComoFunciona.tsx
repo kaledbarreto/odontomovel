@@ -66,7 +66,7 @@ export function ComoFunciona() {
       <div className="w-full">
 
         {/* ── Hero foto ponta a ponta ── */}
-        <div className="relative w-full overflow-hidden" style={{ minHeight: 520 }}>
+        <div className="relative w-full overflow-hidden" style={{ minHeight: "clamp(420px, 60vh, 520px)" }}>
 
           <div
             className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -97,7 +97,7 @@ export function ComoFunciona() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, ease: "easeOut" }}
-            className="relative z-10 flex flex-col items-center justify-center text-center px-6 py-28 md:py-36"
+            className="relative z-10 flex flex-col items-center justify-center text-center px-5 sm:px-6 py-20 sm:py-28 md:py-36"
           >
             <motion.span
               initial={{ opacity: 0, scale: 0.85 }}
@@ -111,8 +111,8 @@ export function ComoFunciona() {
             </motion.span>
 
             <h2
-              className="font-heading font-black text-white leading-[1.15] mb-8 max-w-4xl"
-              style={{ fontSize: "clamp(2rem, 4.5vw, 3.25rem)" }}
+              className="font-heading font-black text-white leading-[1.15] mb-6 sm:mb-8 max-w-4xl text-balance"
+              style={{ fontSize: "clamp(1.75rem, 4vw + 0.75rem, 3.25rem)" }}
             >
               Um consultório completo sobre rodas, com atuação{" "}
               <span
@@ -132,7 +132,7 @@ export function ComoFunciona() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.4 }}
-              className="text-white/70 text-lg md:text-xl max-w-2xl leading-relaxed"
+              className="text-white/70 text-base sm:text-lg md:text-xl max-w-2xl leading-relaxed"
             >
               Cada ciclo vai além do atendimento clínico: o caminhão fica no território, cuida das pessoas e abre espaço de prática para formandos em ASB.
             </motion.p>
@@ -169,7 +169,7 @@ export function ComoFunciona() {
                 label={step.photoSrc ? undefined : step.photoLabel}
                 className="w-full h-40 rounded-none rounded-t-2xl"
               />
-              <div className="relative z-10 p-7">
+              <div className="relative z-10 p-6 sm:p-7">
                 <div className="flex items-center gap-3 mb-5">
                   <div className={`w-12 h-12 rounded-2xl ${step.iconBg} border ${step.accent} flex items-center justify-center ${step.iconColor} group-hover:scale-110 transition-transform duration-300`}>
                     {step.icon}
@@ -213,12 +213,12 @@ export function ComoFunciona() {
               backgroundSize: "40px 40px",
             }}
           />
-          <div className="relative z-10 p-10 md:p-14 flex flex-col md:flex-row items-center gap-8">
+          <div className="relative z-10 p-6 sm:p-10 md:p-14 flex flex-col md:flex-row items-center gap-6 md:gap-8">
             <div className="w-20 h-20 rounded-2xl bg-green-500/15 border border-green-400/30 flex items-center justify-center shrink-0">
               <Truck className="w-10 h-10 text-green-400" />
             </div>
             <div className="text-center md:text-left">
-              <p className="text-2xl md:text-3xl font-heading font-bold text-white mb-3">
+              <p className="text-xl sm:text-2xl md:text-3xl font-heading font-bold text-white mb-3">
                 O ITBSS atua por{" "}
                 <span
                   style={{

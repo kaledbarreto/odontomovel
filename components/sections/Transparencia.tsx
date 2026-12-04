@@ -57,7 +57,7 @@ export function Transparencia() {
           <h2 className="text-h1 font-heading font-black text-grafite leading-tight mb-5">
             Transparência e formalização institucional.
           </h2>
-          <p className="text-lg text-grayui leading-relaxed">
+          <p className="text-base sm:text-lg text-grayui leading-relaxed">
             Acreditamos que projetos sociais fortes se sustentam com confiança, prestação de contas e clareza institucional.
           </p>
         </motion.div>
@@ -71,7 +71,7 @@ export function Transparencia() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="group relative overflow-hidden rounded-2xl border border-bordercolor bg-white p-7 hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 cursor-default"
+              className="group relative overflow-hidden rounded-2xl border border-bordercolor bg-white p-6 sm:p-7 hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 cursor-default"
             >
               <div className="relative z-10">
                 <div className="flex items-start gap-4 mb-5">

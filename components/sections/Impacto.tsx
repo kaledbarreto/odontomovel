@@ -8,6 +8,7 @@ import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Link, scroller } from "react-scroll";
 import { rota } from "@/lib/rota";
+import { missoesHistoricas } from "@/lib/missoes";
 import { User, Quote, MapPin, ChevronRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
@@ -23,8 +24,8 @@ const RotaMap = dynamic(() => import("./RotaMap"), {
   ),
 });
 
-// Só as paradas que já aconteceram (status "passado" em lib/rota.ts).
-const paradasPassadas = rota.filter((p) => p.status === "passado");
+// Paradas de lib/rota.ts no modo compacto: realizadas em azul, a próxima em amarelo.
+const paradasMapa = rota;
 
 // Clique num ponto: seleciona a parada na seção Rota e rola até ela.
 function abrirNaRota(id: string) {
@@ -69,7 +70,7 @@ function StatCard({ value, label, suffix = "", index }: { value: number; label: 
 const stats = [
   { value: 56690, suffix: "+", label: "Pacientes Atendidos" },
   { value: 177000, suffix: "+", label: "Procedimentos Odontológicos realizados" },
-  { value: 55, suffix: "+", label: "Territórios Atendidos" },
+  { value: 28, suffix: "+", label: "Territórios Atendidos" },
   { value: 820, suffix: "+", label: "Dentistas Voluntários (Brasil / Alemanha)" },
 ];
 
@@ -196,12 +197,12 @@ export function Impacto() {
               </p>
             </div>
             <div className="relative flex-1 min-h-[360px] rounded-2xl overflow-hidden border border-white/10 shadow-elevated bg-white">
-              <RotaMap paradas={paradasPassadas} onSelect={abrirNaRota} />
+              <RotaMap paradas={paradasMapa} historico={missoesHistoricas} onSelect={abrirNaRota} compact />
             </div>
             <div className="flex flex-wrap gap-2">
               <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-primary-200 text-xs font-medium">
                 <MapPin className="w-3 h-3 text-green-400" />
-                +55 territórios visitados
+                28 territórios visitados
               </span>
             </div>
           </motion.div>

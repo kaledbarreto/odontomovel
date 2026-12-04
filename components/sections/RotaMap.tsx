@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type { RotaParada } from "@/lib/rota";
+import type { MissaoLocal } from "@/lib/missoes";
 
 const CHECK_SVG =
   '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
@@ -16,7 +17,16 @@ function escapeHtml(s: string) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 }
 
-function buildIcon(parada: RotaParada, active: boolean) {
+function buildIcon(parada: RotaParada, active: boolean, compact = false) {
+  if (compact) {
+    const upcoming = parada.status !== "passado" ? "rota-hist-dot--upcoming" : "";
+    return L.divIcon({
+      html: `<div class="rota-hist-dot ${upcoming} ${active ? "rota-pin--active" : ""}"></div>`,
+      className: "rota-divicon",
+      iconSize: [14, 14],
+      iconAnchor: [7, 7],
+    });
+  }
   const isCurrent = parada.status === "atual";
   const scale = active ? "rota-pin--active" : "";
   let pin = "";
@@ -47,9 +57,16 @@ interface RotaMapProps {
   activeId?: string;
   /** Clique num ponto do mapa (opcional) */
   onSelect?: (id: string) => void;
+  /** Locais de missões anteriores (pontos menores, nome no hover/clique) */
+  historico?: MissaoLocal[];
+  /** Modo compacto: paradas viram pontos sem rótulo fixo (nome só no hover) */
+  compact?: boolean;
 }
 
-export default function RotaMap({ paradas, activeId, onSelect }: RotaMapProps) {
+const HIST_ICON = () =>
+  L.divIcon({ html: '<div class="rota-hist-dot"></div>', className: "rota-divicon", iconSize: [14, 14], iconAnchor: [7, 7] });
+
+export default function RotaMap({ paradas, activeId, onSelect, historico, compact = false }: RotaMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const markersRef = useRef<Map<string, L.Marker>>(new Map());
@@ -73,22 +90,37 @@ export default function RotaMap({ paradas, activeId, onSelect }: RotaMapProps) {
     }).addTo(map);
 
     // Extra top padding so the labels above the pins are never cut off.
-    map.fitBounds(L.latLngBounds(paradas.map((p) => p.coords)), {
+    const allCoords = [...paradas.map((p) => p.coords), ...(historico ?? []).map((h) => h.coords)];
+    map.fitBounds(L.latLngBounds(allCoords), {
       paddingTopLeft: [50, 120],
       paddingBottomRight: [50, 70],
       maxZoom: 11,
     });
 
+    (historico ?? []).forEach((h) => {
+      const text = `<strong>${escapeHtml(h.nome)}</strong><br/>${escapeHtml(`${h.municipio}/${h.uf}`)}<br/><span class="rota-hist-anos">${escapeHtml(h.anos)}</span>`;
+      L.marker(h.coords, { icon: HIST_ICON(), keyboard: true, title: `${h.nome} (${h.municipio}/${h.uf})` })
+        .bindTooltip(text, { direction: "top", offset: [0, -8], className: "rota-hist-tooltip" })
+        .addTo(map);
+    });
+
     const markers = markersRef.current;
     paradas.forEach((p) => {
       const marker = L.marker(p.coords, {
-        icon: buildIcon(p, false),
+        icon: buildIcon(p, false, compact),
         zIndexOffset: p.status === "atual" ? 500 : 0,
         keyboard: true,
         title: `${p.cidade}/${p.uf}`,
       })
         .on("click", () => onSelectRef.current?.(p.id))
         .addTo(map);
+      if (compact) {
+        const quando = p.status === "passado" ? escapeHtml(p.periodo) : `Próxima ação · ${escapeHtml(p.periodo)}`;
+        marker.bindTooltip(
+          `<strong>${escapeHtml(p.cidade)}</strong><br/>${escapeHtml(`${p.subtitulo ?? p.cidade}/${p.uf}`)}<br/><span class="rota-hist-anos">${quando}</span>`,
+          { direction: "top", offset: [0, -8], className: "rota-hist-tooltip" }
+        );
+      }
       markers.set(p.id, marker);
     });
 
@@ -102,7 +134,7 @@ export default function RotaMap({ paradas, activeId, onSelect }: RotaMapProps) {
       map.remove();
       mapRef.current = null;
     };
-  }, [paradas]);
+  }, [paradas, historico, compact]);
 
   // Highlight the active stop and fly to it.
   useEffect(() => {
@@ -112,7 +144,7 @@ export default function RotaMap({ paradas, activeId, onSelect }: RotaMapProps) {
       const marker = markersRef.current.get(p.id);
       if (!marker) return;
       const isActive = p.id === activeId;
-      marker.setIcon(buildIcon(p, isActive));
+      marker.setIcon(buildIcon(p, isActive, compact));
       marker.setZIndexOffset(isActive ? 1000 : p.status === "atual" ? 500 : 0);
     });
     // First render: keep the fitBounds view so all stops are visible.
@@ -148,6 +180,16 @@ export default function RotaMap({ paradas, activeId, onSelect }: RotaMapProps) {
         }
         .rota-pin--current svg { width: 26px; height: 26px; }
         .rota-pin--active { transform: scale(1.2); }
+        .rota-hist-dot {
+          width: 14px; height: 14px; border-radius: 9999px; background: #284679;
+          border: 2px solid #FEFEFE; box-shadow: 0 2px 6px rgba(16, 24, 40, 0.3); cursor: pointer;
+        }
+        .rota-hist-dot--upcoming { background: #F7CF4A; border-color: #A88615; }
+        .rota-hist-tooltip {
+          font-family: var(--font-inter), sans-serif; font-size: 12px; line-height: 1.4; color: #101828;
+          border: 1px solid #D0D5DD; border-radius: 8px; box-shadow: 0 4px 12px rgba(16, 24, 40, 0.15);
+        }
+        .rota-hist-anos { color: #667085; }
 
         /* City name always above the pin */
         .rota-label {
